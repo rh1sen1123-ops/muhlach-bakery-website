@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Our Products | Muhlach Bakery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header inner-header"><a class="brand" href="index.html"><span
+                class="brand-script">Muhlach</span><small>◆ SINCE 1993 ◆</small></a><button
+            class="menu-toggle">☰</button>
+        <nav><a href="about-us.html">About Us</a><a class="active" href="our-products.html">Our Products</a><a
+                href="store-locations.html">Store Locations (64)</a><a href="faqs.html">FAQs</a><a
+                href="article.html">Article</a><a href="contact-us.html">Contact Us</a><a class="basket-link"
+                href="cart.html">♜ <b class="cart-count">0</b></a></nav>
+    </header>
+    <main class="page">
+        <div class="page-heading">
+            <p class="eyebrow">BAKED FRESH EVERY DAY</p>
+            <h1>Our Products</h1>
+        </div>
+        <div class="shop-layout">
+            <aside class="categories">
+                <h3>Categories</h3><button class="category active" data-category="All Products">All
+                    Products</button><button class="category" data-category="Ensaymadas">Ensaymadas</button><button
+                    class="category" data-category="Breads">Breads</button><button class="category"
+                    data-category="Cheese Rolls">Cheese Rolls</button><button class="category"
+                    data-category="Polvoron">Polvoron</button><button class="category"
+                    data-category="Sandwiches">Sandwiches</button><button class="category"
+                    data-category="Savory Meals">Savory Meals</button><button class="category"
+                    data-category="Coffee and Beverages">Coffee and Beverages</button><button class="category"
+                    data-category="Pandesal">Pandesal</button><button class="category"
+                    data-category="Bottled Items">Bottled Items</button>
+            </aside>
+            <section class="product-area">
+                <div class="product-toolbar">
+                    <h2 id="category-title">All Products</h2><input id="search"
+                        placeholder="Search for any product"><select id="sort">
+                        <option value="default">Choose Filter</option>
+                        <option value="low">Price: low to high</option>
+                        <option value="high">Price: high to low</option>
+                    </select>
+                </div>
+                <div id="products" class="products-grid"></div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <h2>From our family to yours™</h2>
+        <p>Best selling ensaymadas you’ve always loved, still homemade and baked fresh every day.</p><small>© 2024
+            Muhlach Bakery. Replica demo for educational use.</small>
+    </footer>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article | Muhlach Bakery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ARTICLE REVIEW SECTION */
+
+        .article-reviews {
+            margin-top: 45px;
+        }
+
+        .article-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 35px 0;
+        }
+
+        .article-tab {
+            padding: 13px 30px;
+            border: 1px solid #d6ad45;
+            background: #8f171c;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .article-tab:hover,
+        .article-tab.active {
+            background: #d6ad45;
+            color: #241714;
+        }
+
+        .article-platform-content {
+            display: none;
+            animation: reviewFade .5s ease;
+        }
+
+        .article-platform-content.active {
+            display: block;
+        }
+
+        .article-platform-content h2 {
+            color: #8f171c;
+            margin-bottom: 10px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0 60px;
+        }
+
+        /* REVIEW CARDS */
+
+        .review-card {
+            background: #8f171c;
+            border: 1px solid #d6ad45;
+            border-radius: 8px;
+            overflow: hidden;
+            color: #fff;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+        }
+
+        .review-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #eee6d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .review-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .review-image span {
+            color: #777;
+            font-size: 14px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .review-details {
+            padding: 20px;
+        }
+
+        .review-details h3 {
+            color: #e4bd55;
+            margin: 8px 0 12px;
+            font-size: 18px;
+        }
+
+        .review-platform {
+            color: #e4bd55;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .review-customer {
+            color: #e4bd55;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .review-feedback {
+            color: #fff8ed;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        /* AUTOMATIC STAR RATINGS */
+
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 12px 0 5px;
+        }
+
+        .review-stars {
+            color: #f5c542;
+            font-size: 20px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .review-score {
+            color: #fff8ed;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .review-rating-label {
+            color: #e4bd55;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes reviewFade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            .review-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-tab {
+                padding: 11px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="article-page">
+
+    <!-- NAVBAR -->
+
+    <header class="site-header inner-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-script">Muhlach</span>
+            <small>◆ SINCE 1993 ◆</small>
+        </a>
+
+        <nav>
+            <a href="about-us.html">About Us</a>
+            <a href="our-products.html">Our Products</a>
+            <a href="store-locations.html">Store Locations (64)</a>
+            <a href="faqs.html">FAQs</a>
+            <a class="active" href="article.html">Article</a>
+            <a href="contact-us.html">Contact Us</a>
+            <a href="cart.html">♜ <b class="cart-count">0</b></a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page narrow">
+
+        <div class="page-heading">
+
+            <p class="eyebrow">FROM THE BAKERY</p>
+
+            <h1>Article / Reviews</h1>
+
+            <input
+                class="article-search"
+                id="review-search"
+                placeholder="Search customer reviews..."
+            >
+
+        </div>
+
+        <p>Stories, updates, and reviews from Muhlach Bakery.</p>
+
+
+        <!-- SOCIAL MEDIA REVIEW TABS -->
+
+        <section class="article-reviews">
+
+            <div class="article-tabs">
+
+                <button class="article-tab active"
+                    data-platform="facebook">
+                    Facebook
+                </button>
+
+                <button class="article-tab"
+                    data-platform="tiktok">
+                    TikTok
+                </button>
+
+                <button class="article-tab"
+                    data-platform="instagram">
+                    Instagram
+                </button>
+
+            </div>
+
+
+            <!-- FACEBOOK -->
+ 
+
+              
+                   
+<div class="article-platform-content active" id="facebook">
+    <h2>Facebook Customer Reviews</h2>
+    <p>See how satisfied our customers are with Muhlach Bakery.</p>
+
+    <div class="facebook-review-gallery">
+
+        <!-- REVIEW 1 -->
+        <div class="facebook-review-card">
+            <div class="facebook-review-image">
+                <img src="WEBSITE%20IMAGES/PIC%201.jpg"
+                     alt="Jay Nayo Facebook Review">
+            </div>
+
+            <h3>Jay Nayo</h3>
+
+            <div class="facebook-review-rating">
+                <span>★★★★★</span>
+                <p>5.0 / 5.0</p>
+            </div>
+
+            <div class="satisfaction-label">
+                VERY SATISFIED
+            </div>
+
+            <small>Customer Satisfaction</small>
+        </div>
+
+        <!-- REVIEW 2 -->
+        <div class="facebook-review-card">
+            <div class="facebook-review-image">
+                <img src="WEBSITE%20IMAGES/PIC%202.jpg"
+                     alt="Minerva L. Mateo Facebook Review">
+            </div>
+
+            <h3>Minerva L. Mateo</h3>
+
+            <div class="facebook-review-rating">
+                <span>★★★★★</span>
+                <p>5.0 / 5.0</p>
+            </div>
+
+            <div class="satisfaction-label">
+                VERY SATISFIED
+            </div>
+
+            <small>Customer Satisfaction</small>
+        </div>
+
+        <!-- REVIEW 3 -->
+        <div class="facebook-review-card">
+            <div class="facebook-review-image">
+                <img src="WEBSITE%20IMAGES/PIC%203.jpg"
+                     alt="Annabelle Tuplano Sumadia Facebook Review">
+            </div>
+
+            <h3>Annabelle Tuplano Sumadia</h3>
+
+            <div class="facebook-review-rating">
+                <span>★★★★★</span>
+                <p>5.0 / 5.0</p>
+            </div>
+
+            <div class="satisfaction-label">
+                VERY SATISFIED
+            </div>
+
+            <small>Customer Satisfaction</small>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+            <!-- TIKTOK -->
+
+            <div class="article-platform-content" id="tiktok">
+
+                <h2>TikTok Features</h2>
+
+                <p>Watch customer experiences and product features.</p>
+
+                <div class="review-grid">
+
+                    <!-- TIKTOK REVIEW 1 -->
+
+                    <div class="review-card">
+
+                        <div class="review-image">
+                            <span>Insert TikTok Thumbnail 1</span>
+                        </div>
+
+                        <div class="review-details">
+
+                            <span class="review-platform">TIKTOK CUSTOMER</span>
+
+                            <h3>Customer Feature</h3>
+
+                            <div class="review-customer">Customer Name</div>
+
+                            <p class="review-feedback">
+                                Amazing bakery! The bread is so fresh
+                                and delicious. I love it!
+                            </p>
+
+                            <div class="review-rating">
+                                <span class="review-stars"></span>
+                                <span class="review-score"></span>
+                            </div>
+
+                            <div class="review-rating-label">
+                                Automatic Customer Rating
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- TIKTOK REVIEW 2 -->
+
+                    <div class="review-card">
+
+                        <div class="review-image">
+                            <span>Insert TikTok Thumbnail 2</span>
+                        </div>
+
+                        <div class="review-details">
+
+                            <span class="review-platform">TIKTOK CUSTOMER</span>
+
+                            <h3>Customer Feature</h3>
+
+                            <div class="review-customer">Customer Name</div>
+
+                            <p class="review-feedback">
+                                Wonderful experience! Highly recommended
+                                for anyone who loves pastries.
+                            </p>
+
+                            <div class="review-rating">
+                                <span class="review-stars"></span>
+                                <span class="review-score"></span>
+                            </div>
+
+                            <div class="review-rating-label">
+                                Automatic Customer Rating
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- TIKTOK REVIEW 3 -->
+
+                    <div class="review-card">
+
+                        <div class="review-image">
+                            <span>Insert TikTok Thumbnail 3</span>
+                        </div>
+
+                        <div class="review-details">
+
+                            <span class="review-platform">TIKTOK CUSTOMER</span>
+
+                            <h3>Customer Feature</h3>
+
+                            <div class="review-customer">Customer Name</div>
+
+                            <p class="review-feedback">
+                                The experience was disappointing.
+                                The service was slow.
+                            </p>
+
+                            <div class="review-rating">
+                                <span class="review-stars"></span>
+                                <span class="review-score"></span>
+                            </div>
+
+                            <div class="review-rating-label">
+                                Automatic Customer Rating
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- INSTAGRAM -->
+
+            <div class="article-platform-content" id="instagram">
+
+                <h2>Instagram Highlights</h2>
+
+                <p>Explore photos and shared moments from our customers.</p>
+
+                <div class="review-grid">
+
+                    <!-- INSTAGRAM REVIEW 1 -->
+
+                    <div class="review-card">
+
+                        <div class="review-image">
+                            <span>Insert Instagram Photo 1</span>
+                        </div>
+
+                        <div class="review-details">
+
+                            <span class="review-platform">INSTAGRAM CUSTOMER</span>
+
+                            <h3>Customer Post</h3>
+
+                            <div class="review-customer">Customer Name</div>
+
+                            <p class="review-feedback">
+                                Perfect pastries! Beautiful presentation
+                                and amazing taste.
+                            </p>
+
+                            <div class="review-rating">
+                                <span class="review-stars"></span>
+                                <span class="review-score"></span>
+                            </div>
+
+                            <div class="review-rating-label">
+                                Automatic Customer Rating
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- INSTAGRAM REVIEW 2 -->
+
+                    <div class="review-card">
+
+                        <div class="review-image">
+                            <span>Insert Instagram Photo 2</span>
+                        </div>
+
+                        <div class="review-details">
+
+                            <span class="review-platform">INSTAGRAM CUSTOMER</span>
+
+                            <h3>Customer Post</h3>
+
+                            <div class="review-customer">Customer Name</div>
+
+                            <p class="review-feedback">
+                                Great quality and fresh products.
+                                Definitely one of my favorites!
+                            </p>
+
+                            <div class="review-rating">
+                                <span class="review-stars"></span>
+                                <span class="review-score"></span>
+                            </div>
+
+                            <div class="review-rating-label">
+                                Automatic Customer Rating
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- INSTAGRAM REVIEW 3 -->
+
+                    <div class="review-card">
+
+                        <div class="review-image">
+                            <span>Insert Instagram Photo 3</span>
+                        </div>
+
+                        <div class="review-details">
+
+                            <span class="review-platform">INSTAGRAM CUSTOMER</span>
+
+                            <h3>Customer Post</h3>
+
+                            <div class="review-customer">Customer Name</div>
+
+                            <p class="review-feedback">
+                                Nothing special. The product was okay
+                                but could be improved.
+                            </p>
+
+                            <div class="review-rating">
+                                <span class="review-stars"></span>
+                                <span class="review-score"></span>
+                            </div>
+
+                            <div class="review-rating-label">
+                                Automatic Customer Rating
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>From our family to yours™</h2>
+
+        <small>
+            © 2024 Muhlach Bakery. Replica demo for educational use.
+        </small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* PLATFORM TAB SWITCHING */
+
+        const articleTabs = document.querySelectorAll(".article-tab");
+
+        const platformContents = document.querySelectorAll(
+            ".article-platform-content"
+        );
+
+        articleTabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                articleTabs.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                platformContents.forEach(content => {
+                    content.classList.remove("active");
+                });
+
+                tab.classList.add("active");
+
+                const selectedPlatform = tab.dataset.platform;
+
+                document.getElementById(selectedPlatform)
+                    .classList.add("active");
+
+                document.getElementById("review-search").value = "";
+
+                filterReviews("");
+
+            });
+
+        });
+
+
+        /* AUTOMATIC CUSTOMER RATING DETECTOR */
+
+        function detectCustomerRating(feedback) {
+
+            const positiveWords = [
+                "excellent", "delicious", "amazing",
+                "great", "good", "love", "loved",
+                "perfect", "fresh", "friendly",
+                "satisfied", "recommend", "wonderful",
+                "yummy", "best", "beautiful",
+                "awesome", "fantastic", "happy"
+            ];
+
+            const negativeWords = [
+                "terrible", "bad", "worst",
+                "disappointed", "disappointing",
+                "poor", "awful", "horrible",
+                "stale", "rude", "slow",
+                "unhappy", "unsatisfied", "expensive",
+                "overpriced", "waste", "dirty",
+                "cold", "late", "broken"
+            ];
+
+            const text = feedback.toLowerCase();
+
+            let positive = 0;
+            let negative = 0;
+
+            positiveWords.forEach(word => {
+
+                const matches = text.match(
+                    new RegExp("\\b" + word + "\\b", "g")
+                );
+
+                if (matches) {
+                    positive += matches.length;
+                }
+
+            });
+
+            negativeWords.forEach(word => {
+
+                const matches = text.match(
+                    new RegExp("\\b" + word + "\\b", "g")
+                );
+
+                if (matches) {
+                    negative += matches.length;
+                }
+
+            });
+
+            if (positive === 0 && negative === 0) {
+                return 3.0;
+            }
+
+            let rating = 3 + (positive - negative) * 0.5;
+
+            rating = Math.max(1, Math.min(5, rating));
+
+            return Math.round(rating * 2) / 2;
+
+        }
+
+
+        /* UPDATE ALL REVIEW RATINGS */
+
+        function updateReviewRatings() {
+
+            document.querySelectorAll(".review-card").forEach(card => {
+
+                const feedback = card.querySelector(".review-feedback");
+
+                const stars = card.querySelector(".review-stars");
+
+                const score = card.querySelector(".review-score");
+
+                if (!feedback || !stars || !score) return;
+
+                // Manual override if data-rating is provided
+
+                const manualRating = card.dataset.rating;
+
+                const rating = manualRating !== undefined
+                    ? Math.max(1, Math.min(5, Number(manualRating)))
+                    : detectCustomerRating(feedback.textContent);
+
+                const fullStars = Math.floor(rating);
+
+                const halfStar = rating % 1 >= 0.5;
+
+                stars.textContent =
+                    "★".repeat(fullStars) +
+                    (halfStar ? "⯪" : "") +
+                    "☆".repeat(5 - fullStars - (halfStar ? 1 : 0));
+
+                score.textContent = rating.toFixed(1) + " / 5.0";
+
+            });
+
+        }
+
+
+        /* SEARCH REVIEWS */
+
+        const reviewSearch = document.getElementById("review-search");
+
+        function filterReviews(searchText) {
+
+            const activeContent = document.querySelector(
+                ".article-platform-content.active"
+            );
+
+            if (!activeContent) return;
+
+            activeContent.querySelectorAll(".review-card").forEach(card => {
+
+                const cardText = card.textContent.toLowerCase();
+
+                card.style.display = cardText.includes(
+                    searchText.toLowerCase()
+                ) ? "" : "none";
+
+            });
+
+        }
+
+        reviewSearch.addEventListener("input", function () {
+
+            filterReviews(this.value);
+
+        });
+
+
+        /* INITIALIZE RATINGS */
+
+        updateReviewRatings();
+
+    </script>
+
+    <script src="app.js"></script>
+
+
+<script>
+document.querySelectorAll('.facebook-review-image').forEach(image => {
+
+    image.addEventListener('click', function() {
+
+        // Mobile / Touch devices only
+        if (window.matchMedia('(hover: none)').matches) {
+            this.classList.toggle('zoom-active');
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
